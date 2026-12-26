@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>不要被命运找到 · No.1379</title>
+<meta name="description" content="一条河的一年。No.1379 散文诗的互动视觉叙事。">
+<style>
+:root{color-scheme:dark;--ink:#f2eee3;--muted:#b5b9af;--leaf:#c0c7a1;--paper:#101817;--hero:#172621;--line:rgba(238,238,219,.17);--serif:"Noto Serif SC","Songti SC","SimSun","STSong",serif;--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#101817;color:var(--ink);font-family:var(--sans);font-size:16px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #e3e7c6;outline-offset:5px}button:disabled{cursor:default;opacity:.35}
+.shell{min-height:100svh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:24px clamp(24px,4vw,64px);border-bottom:1px solid var(--line);min-height:78px}
+.brand{display:flex;align-items:center;gap:14px;letter-spacing:.1em;font-size:14px;font-weight:600}
+.brand.back-to-poem{color:inherit;text-decoration:none;gap:12px;letter-spacing:.04em}.back-to-poem span{color:#c5ceba;white-space:nowrap;font-size:14px;border-bottom:1px solid transparent}.back-to-poem:hover span{border-color:#c5ceba}.brand em{font:400 12px var(--sans);color:var(--muted);letter-spacing:.14em}
+.header-actions{display:flex;gap:18px;align-items:center}
+.link-button{background:transparent;border:0;padding:7px 0;font-size:14px;color:var(--muted);border-bottom:1px solid transparent}
+.link-button:hover{border-color:var(--muted);color:var(--ink)}.overview-button{border:1px solid #a9b59a;padding:9px 13px;color:#e1e6d0;border-radius:2px;background:#26392f}.overview-button:hover{background:#3a5240;color:#f4f5e7}.overview-button.final-call{border-color:#d5e1b7;background:#becaa7;color:#192820}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:calc(100svh - 78px);flex:1}
+.reading{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;min-height:100%;padding:clamp(30px,6vh,74px) clamp(26px,4.5vw,72px) 30px;background:linear-gradient(135deg,#14201e,#101817 70%);border-right:1px solid var(--line)}
+.eyebrow{color:#b3c0a8;font-size:12px;letter-spacing:.26em;margin:0 0 22px}
+h1{font-family:var(--serif);font-size:clamp(28px,3.3vw,52px);font-weight:500;line-height:1.2;letter-spacing:.07em;margin:0 0 12px;max-width:11em}
+.sub{font-size:14px;color:var(--muted);margin:0;letter-spacing:.08em}
+.poetry{margin:clamp(28px,5vh,56px) 0 28px;min-height:260px}
+.chapter{font-size:14px;color:var(--leaf);font-weight:400;letter-spacing:.3em;margin:0 0 20px}
+#verse{font-family:var(--serif);font-size:clamp(17px,1.50vw,24px);line-height:1.95;letter-spacing:.045em;transition:opacity .3s ease}
+#verse p{margin:0 0 1.05em}
+#verse p:last-child{margin-bottom:0}
+#verse p.arrival{color:#e9e9c6;animation:rise 1.5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.navline{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:6px 0 20px}
+.soft-button,.primary{padding:12px 17px;min-height:46px;border-radius:2px;border:1px solid var(--line);background:transparent;font-size:15px;letter-spacing:.04em}
+.primary{color:#13201b;border-color:#c3cab1;background:#c3cab1;min-width:130px}
+.primary:hover{background:#dbe0ca}.soft-button:hover:not(:disabled){background:rgba(255,255,255,.06)}
+.progress{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:0 0 11px}
+.progress button{border:0;background:transparent;height:24px;padding:9px 0;position:relative}
+.progress button:before{content:"";display:block;background:#52605a;height:2px;width:100%;transition:background .35s}
+.progress button.visited:before{background:#8f9d81}
+.progress button.active:before{background:#e2e7ca;height:3px}
+.footnote{display:flex;justify-content:space-between;gap:12px;color:#a4ada1;font-size:12px;letter-spacing:.04em}
+.art{position:relative;min-height:560px;isolation:isolate;background:#344038;overflow:hidden}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.art:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 36%,rgba(5,11,11,.27) 100%);z-index:1}
+.art-label{display:none;position:absolute;left:clamp(24px,3vw,44px);bottom:clamp(24px,3vw,44px);z-index:2;pointer-events:none;text-shadow:0 2px 16px #17231e}
+.art-label span{font:400 clamp(27px,4vw,52px) var(--serif);letter-spacing:.13em;color:#f4f0db;display:block;margin-bottom:8px}
+.art-label small{font-size:13px;letter-spacing:.15em;color:#e1e3cf}
+.river-instruction{display:none;position:absolute;top:24px;right:24px;font-size:12px;color:#ede9d8;z-index:2;letter-spacing:.1em;pointer-events:none;background:#15201e70;padding:8px 10px;border-radius:2px}
+#waiting{color:#c8cdb8;font-size:14px;margin:15px 0 0;display:none}
+#waiting.visible{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#waiting button{font-size:13px;color:#d4dac2;border:0;border-bottom:1px solid #87947c;background:none;padding:2px 0}
+.tide-line{height:1px;background:#c3cab1;transform-origin:left;animation:tide 10.1s linear forwards;width:100%;opacity:.5}
+@keyframes tide{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+dialog{color:var(--ink);background:#18221e;border:1px solid #36433e;max-width:min(760px,calc(100vw - 26px));max-height:88svh;overflow:auto;padding:clamp(24px,5vw,55px);border-radius:2px}
+dialog::backdrop{background:#080e0edb}dialog h2{font-family:var(--serif);font-weight:500;font-size:30px;margin:30px 0}
+dialog p{font-family:var(--serif);font-size:18px;line-height:2.1;margin:0 0 18px}
+dialog header{padding:0 0 15px;border-bottom:1px solid var(--line);min-height:0}
+@media(min-width:851px){.art{position:sticky;top:0;height:calc(100svh - 78px);min-height:560px}}
+@media(max-width:850px){header{padding:15px 20px;min-height:64px}.brand em{display:none}.back-to-poem strong{display:none}.back-to-poem span{font-size:13px}main{display:flex;flex-direction:column;min-height:calc(100svh - 64px)}.art{order:-1;min-height:0;height:clamp(300px,46svh,450px);border-bottom:1px solid var(--line)}.reading{padding:23px 23px 28px;min-height:unset;border-right:0;flex:1}.eyebrow{margin-bottom:12px;letter-spacing:.17em}h1{font-size:32px;max-width:none}.poetry{margin:25px 0;min-height:0}.chapter{margin-bottom:15px}#verse{font-size:17px;line-height:1.9}.art-label{left:20px;bottom:18px}.art-label span{font-size:33px}.river-instruction{top:12px;right:12px;font-size:10px;padding:6px}.header-actions{gap:10px}.header-actions .link-button{font-size:12px}.header-actions .overview-button{padding:7px 8px}.navline{margin-top:14px}.footnote{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><a class="brand back-to-poem" href="/no1379/dont-let-fate-find-you/" aria-label="返回原诗"><strong>No.1379</strong><span>返回原诗</span></a><div class="header-actions"><button id="view-mode" class="link-button overview-button" aria-pressed="false">全程回望</button><button id="read-all" class="link-button">阅读全文</button><button id="reset" class="link-button">重回四月</button></div></header>
+<main>
+<section class="reading" aria-label="河流叙事">
+<div>
+<p class="eyebrow">一条河的一年 · 1379</p><h1>不要被命运找到</h1><p class="sub">原诗 × 河流的纪录片</p>
+<div class="poetry"><h2 class="chapter" id="chapter">四月 · 起源</h2><div id="verse" aria-live="polite"></div><div id="waiting"><span id="waiting-text">等一等，潮水正在走过来。</span><button id="skip-tide">读完最后两句</button><div class="tide-line"></div></div></div>
+</div>
+<div class="navigation">
+<div class="navline"><button class="soft-button" id="prev">回望来路</button><button class="primary" id="next">往前流</button></div>
+<nav class="progress" id="progress" aria-label="沿河旅程"></nav><div class="footnote"><span id="location">四月 · 一滴水</span><span>左右方向键也可以翻页</span></div>
+</div>
+</section>
+<section class="art" id="art" aria-label="随章节与触碰变化的河流画面"><canvas id="landscape" aria-hidden="true"></canvas><div class="river-instruction">镜头随水流转动 · 触碰留下涟漪</div><div class="art-label"><span id="season">四月</span><small id="season-note">石下湿意 · 时断时续</small></div></section>
+</main>
+</div>
+<dialog id="full-poem"><header><div class="brand">No.1379</div><button class="link-button" id="close-poem">关闭全文</button></header><h2>不要被命运找到</h2><div id="poem-content"></div></dialog>
+<script>
+const passages = [
+"四月里，石头底下的那一点湿意，也算一条河的一生么？",
+"夏天草木深了，水便时有时无。偶尔在草丛里汪着小小的一片天，整整一个下午，只有云在走。",
+"水断过几回。每回再有水来，总得先花去好些，把已经走过的路重新湿一遍。",
+"第一片黄叶落下来，竟还落在四月的那块石头上。",
+"还来得及么？",
+"水要到山的那边去，得贴着山脚，把大大小小的弯儿一一走完。秋天到山的那边去，只消一阵风。",
+"急起来，满滩的石头都让水催得响了一夜。",
+"天亮了，总算赶上了昨天。",
+"先流到那棵树底下去吧。",
+"山里天黑得早。到了树下，两岸都已黑透，水里倒还亮着窄窄的一条天。",
+"那么，再拐一道弯吧。",
+"大半个秋天的路，是借着这点儿亮走的。",
+"有一晚，南风捎来几声遥远的潮响。一条从未见过海的河，竟从中听出了乡音。",
+"便往南去了。",
+"那一路的枫叶想必红得很好，可惜水走得急，竟没有留下一片完整的倒影。",
+"末了那十来天，山倒是一座接一座地让开了。",
+"水头一回尝到了奔流的欢喜。",
+"原来，真能流到海里去。",
+"也就是在这几天，忽然有了个荒唐的念头。先前日日夜夜盼着走完的路，倘若再长几天，该多好。",
+"那一夜风大。水里的月亮拢了又散，拢了又散，直到天明也没能拢圆。",
+"倘若能把如今的这一身水，交还给四月呢？倘若那一夜的风……",
+"奇怪，水也会往回流么？怎么一合眼，又流回那一夜去了。",
+"十二月了。",
+"海就在一痕白沙之外。潮声近一阵，远一阵。",
+"走了这么远，余下的几尺，竟要等海走过来。",
+"芦苇啊，往一处挨一挨，别作声。",
+"让海找到这里。"
+];
+const stages=[
+{title:"四月 · 起源",season:"四月",note:"石下湿意 · 时断时续",loc:"四月 · 一滴水",range:[0,4],ground:["#405943","#233c35","#657451"],water:["#9bb3a0","#5d827b","#385e5e"],stone:"#627166",leaf:"#718859",width:.043,speed:.047},
+{title:"深秋 · 追赶",season:"深秋",note:"山路曲折 · 逆风而行",loc:"深秋 · 群山之间",range:[4,8],ground:["#665d3f","#303a2d","#9e8054"],water:["#b7c4b6","#7d9c8f","#486b60"],stone:"#85775c",leaf:"#c4a14e",width:.066,speed:.17},
+{title:"暮色 · 借光",season:"暮色",note:"林深水窄 · 借光而行",loc:"暮色 · 树影之下",range:[8,12],ground:["#182d32","#0c1d25","#36504c"],water:["#a0b6be","#557587","#334e65"],stone:"#425e63",leaf:"#57706a",width:.076,speed:.071},
+{title:"南风 · 乡音",season:"南风",note:"南风吹来 · 河向南方",loc:"南风 · 听见海",range:[12,15],ground:["#5c4b3d","#303a32","#936147"],water:["#b9c7ba","#789b96","#45666a"],stone:"#786856",leaf:"#c67d51",width:.108,speed:.19},
+{title:"奔流 · 欢喜",season:"奔流",note:"水面开阔 · 奔流向南",loc:"奔流 · 山外",range:[15,19],ground:["#456951","#294f47","#70916b"],water:["#c5dad1","#7aafa7","#437e87"],stone:"#7f9a87",leaf:"#9dae69",width:.162,speed:.25},
+{title:"那一夜 · 回流",season:"那一夜",note:"反向水流 · 一条未走完的路",loc:"那一夜 · 风起",range:[19,22],ground:["#1b2c40","#101c2b","#435164"],water:["#c2cddd","#8196ad","#31485f"],stone:"#5e7185",leaf:"#81909b",width:.125,speed:-.14},
+{title:"十二月 · 白沙",season:"十二月",note:"余下几尺 · 静候潮汐",loc:"十二月 · 海就在前方",range:[22,27],ground:["#777b6d","#465c59","#a4a393"],water:["#c9ddd4","#8bb2a9","#4d8588"],stone:"#8e9990",leaf:"#acb4a0",width:.19,speed:.085}
+];
+const $=id=>document.getElementById(id);
+let stage=0,arrived=false,tideStart=0,tideTimer=null,epoch=performance.now(),ripples=[],lastDraw=0,w=1,h=1,dpr=1,layer=null,sample=[];
+const canvas=$("landscape"),ctx=canvas.getContext("2d",{alpha:false});
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function rand(seed){let x=seed>>>0; return ()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;}}
+// Seven distinct meanders of one geographically continuous river.
+// Coordinates are fixed across the entire poem; chapter changes reveal one more reach.
+const reaches=[
+ {name:"石下",coords:[[.13,.13],[.17,.12],[.19,.16],[.24,.145],[.27,.18]],width:[.85,2.4],label:[.095,.215],tint:"#698967",bank:"#8c957c",water:["#b3d1ba","#769c92"],current:.050,style:"source"},
+ {name:"追赶",coords:[[.27,.18],[.34,.14],[.38,.21],[.33,.25],[.45,.22],[.50,.27]],width:[2.4,6.6],label:[.37,.095],tint:"#a18a50",bank:"#a69a71",water:["#a9c8ba","#6fa296"],current:.18,style:"rapids"},
+ {name:"借光",coords:[[.50,.27],[.56,.31],[.61,.27],[.68,.29],[.70,.36]],width:[6.6,3.3],label:[.57,.36],tint:"#98734f",bank:"#747365",water:["#c2deeb","#64899d"],current:.073,style:"forest"},
+ {name:"南风",coords:[[.70,.36],[.665,.405],[.605,.436],[.637,.485],[.729,.515],[.743,.559],[.675,.594],[.671,.640],[.700,.695]],width:[3.3,8.4],label:[.79,.46],tint:"#ab7051",bank:"#ae8768",water:["#b7d5c5","#80afa6"],current:.17,style:"autumn"},
+ {name:"奔流",coords:[[.700,.695],[.700,.714],[.700,.739],[.700,.765],[.700,.79]],width:[8.4,20.0],label:[.58,.741],tint:"#779579",bank:"#90a99a",water:["#d2e7d6","#79b9b5"],current:.40,style:"open"},
+ {name:"回流",coords:[[.700,.79],[.700,.804],[.700,.816],[.700,.827]],width:[20.0,13.1],label:[.82,.77],tint:"#667c98",bank:"#8b9cab",water:["#dae1ef","#879fb7"],current:-.22,style:"reverse"},
+ {name:"白沙",coords:[[.700,.827],[.700,.847],[.700,.875],[.700,.897]],width:[13.1,17.5],label:[.84,.885],tint:"#c8c6a6",bank:"#dcd5b4",water:["#d5e4cd","#81bab8"],current:.070,style:"coast"}
+];
+let curves=[];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const unit=()=>Math.max(.64,Math.min(w,h)/620);
+function cat(a,b,c,d,t){return .5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t)}
+function createCurves(){
+const all=[],starts=[];for(let j=0;j<reaches.length;j++){let list=reaches[j].coords;starts.push(j===0?0:all.length-1);if(j===0)all.push(...list);else all.push(...list.slice(1))}
+curves=reaches.map((reach,j)=>{let start=starts[j],end=start+reach.coords.length-1,out=[];
+for(let i=start;i<end;i++){let a=all[Math.max(0,i-1)],b=all[i],c=all[i+1],d=all[Math.min(all.length-1,i+2)];for(let k=0;k<20;k++){let t=k/20,p=(i-start+t)/(end-start);
+let x=cat(a[0],b[0],c[0],d[0],t)*w,y=cat(a[1],b[1],c[1],d[1],t)*h;
+let wi=(reach.width[0]+(reach.width[1]-reach.width[0])*p)*(1+.13*Math.sin(p*14+j))*unit();out.push({x,y,wi})}}
+const finish=all[end];out.push({x:finish[0]*w,y:finish[1]*h,wi:reach.width[1]*unit()});
+for(let i=0;i<out.length;i++){let a=out[Math.max(0,i-1)],b=out[Math.min(out.length-1,i+1)],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;out[i].nx=-dy/len;out[i].ny=dx/len}
+return out});
+}
+function pAt(j,t){let a=curves[j],u=clamp(t,0,1)*(a.length-1),i=Math.floor(u),b=a[Math.min(i+1,a.length-1)],p=a[i],f=u-i;return{x:p.x+(b.x-p.x)*f,y:p.y+(b.y-p.y)*f,wi:p.wi+(b.wi-p.wi)*f,nx:p.nx,ny:p.ny}}
+function gradientSpot(c,x,y,r,color,opacity="55"){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color+opacity);g.addColorStop(1,color+"00");c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
+function rock(c,x,y,s,angle,color){c.save();c.translate(x,y);c.rotate(angle);c.beginPath();c.ellipse(1.1*s*.12,1.5*s*.12,s,s*.66,0,0,7);c.fillStyle="#07151670";c.fill();c.beginPath();c.ellipse(0,0,s,s*.6,0,0,7);c.fillStyle=color;c.fill();c.beginPath();c.ellipse(-s*.13,-s*.15,s*.56,s*.22,0,0,7);c.fillStyle="#e1e4cd32";c.fill();c.restore()}
+function tree(c,x,y,s,r,kind=0){
+ c.fillStyle="#101e1cbb";c.beginPath();c.arc(x+s*.14,y+s*.25,s*.98,0,7);c.fill();
+ const palettes=[["#9c784b","#735239","#b18a54"],["#974e38","#724538","#b66f48"],["#9a914c","#666b3d","#bfaa62"]];
+ const pal=palettes[kind%3];
+ for(let k=0;k<8;k++){let a=k*.785+r(),rr=s*(.35+r()*.38);c.fillStyle=pal[k%3];c.beginPath();c.arc(x+Math.cos(a)*s*.4,y+Math.sin(a)*s*.4,rr,0,7);c.fill()}
+ c.fillStyle="#e6bd7545";c.beginPath();c.arc(x-s*.15,y-s*.23,s*.37,0,7);c.fill();
+ c.fillStyle="#d7a96366";for(let i=0;i<6;i++){let a=r()*6.28,d=(1.1+r()*.65)*s;c.beginPath();c.ellipse(x+Math.cos(a)*d,y+Math.sin(a)*d,1.3,.65,a,0,7);c.fill()}
+}
+function terrain(c){
+const r=rand(1379),g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,"#50634b");g.addColorStop(.45,"#293b35");g.addColorStop(1,"#465851");c.fillStyle=g;c.fillRect(0,0,w,h);
+// High relief folds sit on either side of the entire valley, not on the river path.
+const peaks=[[.06,.18,.19],[.52,.08,.26],[.82,.28,.27],[.11,.49,.25],[.22,.74,.28],[.93,.49,.21],[.55,.94,.26]];
+for(const [x,y,radius] of peaks){const R=radius*Math.min(w,h);gradientSpot(c,x*w,y*h,R,"#7b866b","44");c.save();c.translate(x*w,y*h);
+for(let k=1;k<18;k++){let rr=R*k/18;c.beginPath();for(let i=0;i<=100;i++){let a=i/100*2*Math.PI,v=rr*(1+.10*Math.sin(a*3+radius*12)+.06*Math.sin(a*7));let X=Math.cos(a)*v*1.30,Y=Math.sin(a)*v*(.66+.10*x);c[i?"lineTo":"moveTo"](X,Y)}c.closePath();c.strokeStyle=k%4===0?"#dbe0c339":"#172d2b40";c.lineWidth=.75;c.stroke()}
+c.restore()}
+for(let i=0;i<3500;i++){let x=r()*w,y=r()*h,s=.2+r()*1.25;c.fillStyle=i%3?"#152a2731":"#d4dcc21b";c.beginPath();c.ellipse(x,y,s,.48*s,r()*6.3,0,7);c.fill()}
+}
+let decor=[];
+function makeLayer(){
+ createCurves();
+ layer=document.createElement("canvas");layer.width=Math.ceil(w*dpr);layer.height=Math.ceil(h*dpr);
+ const c=layer.getContext("2d");c.scale(dpr,dpr);terrain(c);
+ // Store deterministic natural features, without drawing them in advance.
+ // A feature becomes visible only after the water reaches its coordinate.
+ decor=reaches.map((reach,j)=>{
+   const r=rand(1996+j*71),count=j===2?58:j===1?48:j===3?55:j===4?38:26;
+   return Array.from({length:count},(_,i)=>{
+     let t=r(),p=pAt(j,t),side=r()<.5?-1:1,gap=p.wi+(5+r()*25)*unit(),size=(1.5+r()*(j===2?8.0:4.8))*unit();
+     return {t,x:p.x+p.nx*side*gap,y:p.y+p.ny*side*gap,size,angle:r()*6.28,seed:(r()*180000)|0,kind:i%3}
+   }).sort((a,b)=>a.t-b.t)
+ });
+ sample=reaches.map((a,j)=>{let r=rand(901+j*28);return Array.from({length:j===4?52:j===5?32:22},()=>({phase:r(),pos:(r()-.5)*1.15,size:1.5+r()*3,alpha:.2+r()*.45,shift:r()*6}))});
+}
+function mountain(c,x,y,z,seed){
+ const r=rand(seed),slope=1.24+r()*.33,twist=r()*.8;
+ let g=c.createRadialGradient(x-z*.14,y-z*.16,0,x,y,z*1.15);
+ g.addColorStop(0,"#7f8263aa");g.addColorStop(.37,"#5e6b53af");g.addColorStop(1,"#263b3300");c.fillStyle=g;
+ c.beginPath();c.ellipse(x,y,z*slope,z,twist,0,7);c.fill();
+ c.save();c.translate(x,y);c.rotate(twist);
+ for(let k=1;k<=12;k++){let rr=z*k/12;c.beginPath();for(let i=0;i<=70;i++){let a=i/70*2*Math.PI,v=rr*(1+.10*Math.sin(a*3+seed)+.05*Math.sin(a*5));let xx=Math.cos(a)*v*slope,yy=Math.sin(a)*v;c[i?"lineTo":"moveTo"](xx,yy)}c.closePath();c.lineWidth=k%3===0?1.05:.6;c.strokeStyle=k%3===0?"#d6d7af70":"#162e2a72";c.stroke()}
+ c.restore();
+}
+function scenery(c,progress,time){
+ const u=unit();
+ for(let j=0;j<=stage;j++){
+   const amount=j===stage?progress:1,reach=reaches[j];
+   for(let k=0;k<6;k++){
+     let t=k/6;if(t>amount)continue;let p=pAt(j,t);c.globalAlpha=amount>=.999?1:clamp((amount-t)/.22,0,1);
+     gradientSpot(c,p.x,p.y,Math.min(w,h)*(.045+(j===4?.035:0)),reach.tint,j===2||j===5?"36":"44")
+   }
+   c.globalAlpha=1;
+   if(j===3){
+   for(let k=0;k<7;k++){
+     let t=.085+k*.125;if(t>amount)break;let q=pAt(j,t),side=k%2===0?1:-1,dist=q.wi+(31+(k%3)*7)*u;
+     c.globalAlpha=amount>.999?1:clamp((amount-t)/.12,0,1);
+     mountain(c,q.x+q.nx*side*dist,q.y+q.ny*side*dist,(17+(k%3)*6)*u,240+k*71);
+   }
+   c.globalAlpha=1;
+ }
+   for(let f of decor[j]){
+     if(f.t>amount)break;
+     let alpha=amount>.999?1:clamp((amount-f.t)/.10,0,1);
+     if(alpha<.001)continue;
+     c.globalAlpha=alpha;
+     const size=f.size*(.60+.40*alpha);
+     if(j===2){tree(c,f.x,f.y,size*1.25,rand(f.seed),f.kind)}
+     else if(j===1){rock(c,f.x,f.y,size,f.angle,"#92927b")}
+     else if(j===3){
+       c.fillStyle=["#c89a62bb","#cf774fbb","#a66544b0"][f.kind];c.beginPath();c.ellipse(f.x,f.y,size*.95,1.5*u,f.angle,0,7);c.fill();
+       if(f.kind===0){
+         let sway=Math.sin(time*1.3+f.seed)*6*u;c.fillStyle="#dca5709c";c.beginPath();c.ellipse(f.x+sway,f.y-5*u,size*.66,1.4*u,f.angle+Math.sin(time)*.2,0,7);c.fill();
+       }
+     }
+     else if(j===4){c.fillStyle="#a4b98c85";c.beginPath();c.ellipse(f.x,f.y,size,1.7*u,f.angle,0,7);c.fill()}
+     else if(j===5){rock(c,f.x,f.y,size*.7,f.angle,"#85939f")}
+     else if(j===6){c.strokeStyle="#cbd0aab5";c.lineWidth=1.1*u;c.beginPath();c.moveTo(f.x,f.y);c.quadraticCurveTo(f.x+Math.sin(time*1.5+f.seed)*2*u,f.y-5*u,f.x+3*u,f.y-size*2.5);c.stroke()}
+     else{c.fillStyle="#91a67399";c.beginPath();c.ellipse(f.x,f.y,size*.77,1.4*u,f.angle,0,7);c.fill()}
+   }
+   c.globalAlpha=1;
+ }
+ // The first stone is already present; the water slowly finds its way out.
+ const p=pAt(0,0);rock(c,p.x-2*u,p.y+1*u,11*u,-.65,"#9ba58c");rock(c,p.x-12*u,p.y+7*u,6*u,.4,"#677d68");
+ if(stage>0||progress>.90){let t=(stage===0?clamp((progress-.90)/.10,0,1):1),x=p.x+7*u,y=p.y-5*u;c.globalAlpha=t;c.fillStyle="#d4b96b";c.beginPath();c.ellipse(x,y,3.7*u,1.6*u,-.7,0,7);c.fill();c.globalAlpha=1}
+}
+function trace(c,j,from,to,scale,color){
+ const points=curves[j],n=Math.max(2,Math.ceil((to-from)*(points.length-1)));if(to<=from)return;
+ c.beginPath();
+ for(let i=0;i<=n;i++){let p=pAt(j,from+(to-from)*i/n);c[i?"lineTo":"moveTo"](p.x+p.nx*p.wi*scale,p.y+p.ny*p.wi*scale)}
+ let e=pAt(j,to),ew=e.wi*scale;
+ c.quadraticCurveTo(e.x+e.ny*ew*1.25,e.y-e.nx*ew*1.25,e.x-e.nx*ew,e.y-e.ny*ew);
+ for(let i=n;i>=0;i--){let p=pAt(j,from+(to-from)*i/n);c.lineTo(p.x-p.nx*p.wi*scale,p.y-p.ny*p.wi*scale)}
+ let q=pAt(j,from),qw=q.wi*scale;
+ c.quadraticCurveTo(q.x-q.ny*qw*.9,q.y+q.nx*qw*.9,q.x+q.nx*qw,q.y+q.ny*qw);
+ c.closePath();c.fillStyle=color;c.fill();
+}
+function paintReach(c,j,end){
+if(end<=0)return;let reach=reaches[j],p0=pAt(j,0),p1=pAt(j,1),grad=c.createLinearGradient(p0.x,p0.y,p1.x,p1.y);grad.addColorStop(0,j===0?reach.water[0]:reaches[j-1].water[1]);grad.addColorStop(.34,reach.water[0]);grad.addColorStop(1,reach.water[1]);
+const spans=j===0?[[0,.22],[.29,.50],[.53,.75],[.82,1]]:[[0,1]];
+for(let [a,b] of spans){let stop=Math.min(b,end);if(stop<=a)continue;trace(c,j,a,stop,1.48,reach.bank+"70");trace(c,j,a,stop,1.02,grad)}
+if(j===0){let p=pAt(0,.18);if(end>.18){c.fillStyle="#a8c3b6";c.beginPath();c.ellipse(p.x,p.y,4.5*unit(),2.5*unit(),.45,0,7);c.fill()}}
+if(j===1||j===4){let r=rand(4219+j);for(let i=0;i<(j===4?14:9);i++){let t=r()*.96;if(t>end)continue;let p=pAt(j,t),span=p.wi*.70;c.beginPath();c.moveTo(p.x+p.nx*span,p.y+p.ny*span);c.quadraticCurveTo(p.x+2*unit(),p.y+2*unit(),p.x-p.nx*span,p.y-p.ny*span);c.lineWidth=(j===4?1.2:.8)*unit();c.strokeStyle="#f5f6dd69";c.stroke()}}
+if(j===2||j===5){for(let i=1;i<28;i++){let t=i/29;if(t>end)break;let p=pAt(j,t),span=p.wi*(.16+.55*Math.sin(t*11)**2);c.beginPath();c.moveTo(p.x+p.nx*span,p.y+p.ny*span);c.lineTo(p.x-p.nx*span,p.y-p.ny*span);c.strokeStyle="#f3f2e5"+(i%3?"35":"99");c.lineWidth=.8*unit();c.stroke()}}
+}
+let overview=false,followX=130,followY=130,followScale=0,lastCamera=0;
+function resize(){
+ const b=canvas.getBoundingClientRect();viewW=Math.max(1,b.width);viewH=Math.max(1,b.height);w=1000;h=1000;dpr=Math.min(1.55,devicePixelRatio||1);
+ canvas.width=Math.ceil(viewW*dpr);canvas.height=Math.ceil(viewH*dpr);makeLayer();followScale=0;draw(performance.now());
+}
+const angles=[.48,1.05,.64,0,0,Math.PI,0];
+let viewW=1,viewH=1,angle=.48,angleFrom=.48,angleTo=.48,angleEpoch=performance.now();
+const rotatePoint=(x,y,a)=>({x:x*Math.cos(a)-y*Math.sin(a),y:x*Math.sin(a)+y*Math.cos(a)});
+function aimCamera(i){
+ angleFrom=angle;let goal=overview?0:angles[i],delta=goal-angle;
+ while(delta>Math.PI)delta-=Math.PI*2;while(delta< -Math.PI)delta+=Math.PI*2;
+ if(i===5&&!overview&&Math.abs(delta)<Math.PI*.65)delta=delta>=0?delta-2*Math.PI:delta+2*Math.PI;
+ angleTo=angle+delta;angleEpoch=performance.now();
+}
+function stageFraction(time){
+ if(reduced)return 1;let duration=stage===5?1.25:stage===0?4.5:stage===3?5.1:stage===4?1.9:3.8,f=clamp(time/duration,0,1);return f*f*(3-2*f)
+}
+function cameraFor(progress,a,head,now){
+ let targetX=head.x,targetY=head.y,scale;
+ if(overview){
+   let points=[];
+   for(let j=0;j<=stage;j++){const amount=j===stage?Math.max(.05,progress):1;for(let i=0;i<=22;i++)points.push(pAt(j,i/22*amount))}
+   if(stage>=4)points.push({x:.70*w,y:.99*h},{x:.84*w,y:.99*h});
+   const r=points.map(p=>rotatePoint(p.x,p.y,a)),minX=Math.min(...r.map(q=>q.x))-45,maxX=Math.max(...r.map(q=>q.x))+45,minY=Math.min(...r.map(q=>q.y))-45,maxY=Math.max(...r.map(q=>q.y))+45;
+   const pad=viewW<500?20:40;scale=Math.min((viewW-pad*2)/(maxX-minX),(viewH-pad*2)/(maxY-minY),Math.min(viewW,viewH)/310);
+   let inv=rotatePoint((minX+maxX)/2,(minY+maxY)/2,-a);targetX=inv.x;targetY=inv.y;
+ }else{
+   // Stay close to the current moving water. The previous world is preserved offscreen;
+   // the camera moves through it like a documentary tracking shot.
+   const spans=[205,285,230,235,265,218,250];
+   scale=Math.min(viewW,viewH)/spans[stage];
+   if(stage===6){targetY=head.y+35;targetX=head.x;}
+   if(stage===5)scale*=1.03;
+ }
+ let dt=lastCamera?Math.min(.06,(now-lastCamera)/1000):.04;lastCamera=now;
+ let ease=reduced?1:1-Math.exp(-dt*5.6);
+ if(!followScale){followX=targetX;followY=targetY;followScale=scale}
+ followX+=(targetX-followX)*ease;followY+=(targetY-followY)*ease;followScale+=(scale-followScale)*ease;
+ let rotated=rotatePoint(followX,followY,a);
+ return {a,scale:followScale,centerX:rotated.x,centerY:rotated.y};
+}
+const possibleRoute=[[.70,.79],[.70,.84],[.70,.92],[.70,.985]];
+function potentialPath(c,time,progress){
+ if(stage<4||(stage===4&&progress<.56)||(stage===6&&arrived))return;
+ let [a,b,d,e]=possibleRoute.map(p=>[p[0]*w,p[1]*h]);c.save();c.beginPath();c.moveTo(...a);c.bezierCurveTo(...b,...d,...e);c.lineWidth=1.8*unit();c.setLineDash([4*unit(),7*unit()]);c.strokeStyle=stage===5?"#f1dfbca8":"#d8dbbd75";c.stroke();c.restore();
+}
+function coastEdge(now,time,x){
+ const tip=pAt(6,1),front=tip.y+tip.wi*1.02*.625;
+ const gap=2.8; // deliberate strip of untouched sand; sea and river never quite meet
+ const t=stage===6?(arrived?1:clamp((now-tideStart)/7000,0,1)):0;
+ const minStop=front+gap;
+ const y=h*.987+(minStop-h*.987)*t;
+ const weight=Math.exp(-Math.pow((x-tip.x)/(tip.wi*1.6),2));
+ const wave=3*Math.sin((x/w)*31+time*.5)+2*Math.cos((x/w)*17);
+ return y+wave*(1-weight)+weight*(.35+.34*Math.sin(time*.75));
+}
+function sea(c,time,now,progress){
+ if(stage<4||(stage===4&&progress<.62))return;
+ const seaY=coastEdge(now,time,.7*w);
+ c.beginPath();c.moveTo(w*.40,h*.949);
+ for(let i=0;i<=100;i++){let x=w*(.40+.60*i/100);let y=Math.min(h*(.931+.009*Math.sin(i*.12)),coastEdge(now,time,x)-.8);c.lineTo(x,y)}
+ c.lineTo(w,h+450);c.lineTo(w*.40,h+450);c.closePath();c.fillStyle="#dedac0c9";c.fill();
+ const ocean=c.createLinearGradient(0,seaY,0,h+450);ocean.addColorStop(0,"#d5e1d1");ocean.addColorStop(.12,"#83b3b0");ocean.addColorStop(1,"#385a6e");
+ c.beginPath();c.moveTo(w*.40,h+450);c.lineTo(w*.40,coastEdge(now,time,w*.40));
+ for(let i=0;i<=140;i++){let x=w*(.40+.60*i/140);c.lineTo(x,coastEdge(now,time,x))}
+ c.lineTo(w+450,coastEdge(now,time,w));c.lineTo(w+450,h+450);c.closePath();c.fillStyle=ocean;c.fill();
+ for(let j=0;j<16;j++){c.beginPath();for(let i=0;i<=100;i++){let x=w*(.40+.60*i/100),y=coastEdge(now,time,x)+(5+j*12)+Math.sin(i*.15+j*.8+time*.7)*1.4;c[i?"lineTo":"moveTo"](x,y)}c.lineWidth=.9;c.strokeStyle="#eaf3df75";c.stroke()}
+}
+function drawCompass(c){
+ let cx=25,cy=34,r=10,nx=Math.sin(angle)*r,ny=-Math.cos(angle)*r;
+ c.fillStyle="#15282285";c.beginPath();c.arc(cx,cy,18,0,7);c.fill();c.strokeStyle="#c5d6be54";c.lineWidth=.7;c.stroke();
+ c.beginPath();c.moveTo(cx+nx,cy+ny);c.lineTo(cx-ny*.30,cy+nx*.30);c.lineTo(cx+ny*.30,cy-nx*.30);c.closePath();c.fillStyle="#f0ead2d0";c.fill();
+ c.beginPath();c.moveTo(cx-nx,cy-ny);c.lineTo(cx-ny*.30,cy+nx*.30);c.lineTo(cx+ny*.30,cy-nx*.30);c.closePath();c.fillStyle="#77978a9a";c.fill();
+}
+function flowHead(time,progress){
+ if(stage===5&&time>1.25){
+   let back=clamp((time-1.25)/6,0,1);
+   if(back<.15)return pAt(5,1-back/.15);
+   if(back<.80)return pAt(4,1-(back-.15)/.65);
+   return pAt(3,1-(back-.80)/.20*.74);
+ }
+ return pAt(stage,progress);
+}
+function draw(now){
+ if(!layer)return;
+ const time=(now-epoch)/1000,progress=stageFraction(time);
+ let ease=clamp((now-angleEpoch)/(stage===5?2550:1750),0,1);ease=ease*ease*(3-2*ease);
+ angle=reduced?angleTo:angleFrom+(angleTo-angleFrom)*ease;
+ const head=flowHead(time,progress),cam=cameraFor(progress,angle,head,now),scale=cam.scale;
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle="#263a34";ctx.fillRect(0,0,viewW,viewH);
+ ctx.save();ctx.translate(viewW*.5,viewH*.49);ctx.scale(scale,scale);ctx.translate(-cam.centerX,-cam.centerY);ctx.rotate(angle);
+ // A dark matching terrain outside the surveyed piece prevents visible harsh edges during rotation.
+ ctx.drawImage(layer,0,0,w,h);scenery(ctx,progress,time);
+ sea(ctx,time,now,progress);potentialPath(ctx,time,progress);
+ for(let j=0;j<=stage;j++){
+   let l=j===stage?progress:1,a=reaches[j],reverse=stage===5&&j>=3&&j<=5&&time>1.25,flow=reverse?-Math.abs(a.current)*2:a.current;
+   ctx.globalAlpha=1;paintReach(ctx,j,l);
+   for(let f of sample[j]){
+     let t=((f.phase+time*flow)%1+1)%1;
+     if(t>l||(j===0&&((t>.22&&t<.29)||(t>.50&&t<.53)||(t>.75&&t<.82))))continue;
+     let p=pAt(j,t),prev=pAt(j,clamp(t-Math.sign(flow)*(reverse?.050:.022),0,l)),side=f.pos*.65,x=p.x+p.nx*side*p.wi,y=p.y+p.ny*side*p.wi;
+     let tx=prev.x+prev.nx*side*prev.wi,ty=prev.y+prev.ny*side*prev.wi;
+     ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(x,y);ctx.strokeStyle="rgba(243,249,235,"+(f.alpha*(reverse?1.2:1))+")";ctx.lineWidth=(reverse?1.25:.72)*unit();ctx.stroke();
+     ctx.beginPath();ctx.arc(x,y,reverse?1.6*unit():.65*unit(),0,7);ctx.fillStyle="rgba(248,250,235,"+f.alpha+")";ctx.fill()
+   }
+ }
+ if(stage===3){
+   // A few blowing leaves follow the wind north while the river flows physically south.
+   for(let i=0;i<9;i++){let t=((time*.17+i/9)%1+1)%1,y=(.63-t*.24)*h,x=(.75+.04*Math.sin(i*2.7+t*8))*w;ctx.fillStyle="#deb98288";ctx.beginPath();ctx.ellipse(x,y,3.8,1.4,time*.4+i,0,7);ctx.fill()}
+ }
+ if(stage===5&&time>1.25){
+   // A luminous surge and its backwards wake are visible without any written explanation.
+   let x=head.x,y=head.y;for(let k=0;k<4;k++){let off=(time*13+k*9)%38,r=7+off;ctx.beginPath();ctx.ellipse(x,y+off*.38,r,r*.42,0,Math.PI*.12,Math.PI*.98);ctx.strokeStyle="rgba(234,241,255,"+(.54*(1-off/38))+")";ctx.lineWidth=1.7;ctx.stroke()}
+   const r=rand(2014),moonX=pAt(5,.80).x,moonY=pAt(5,.80).y;
+   for(let i=0;i<26;i++){let x=moonX+Math.sin(i*7.2+time*2)*12,y=moonY+(i-13)*1.9,span=4+r()*12;ctx.strokeStyle="rgba(225,234,251,"+(.20+r()*.32)+")";ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x-span,y);ctx.lineTo(x+span,y+Math.sin(time*3+i)*1.2);ctx.stroke()}
+ }
+ if(stage===6&&!arrived&&progress>.90){let p=pAt(6,1),tipY=p.y+p.wi*1.02*.625,gapY=coastEdge(now,time,p.x);if(gapY>tipY+5){ctx.save();ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(p.x,tipY);ctx.lineTo(p.x,gapY);ctx.lineWidth=1.4;ctx.strokeStyle="#f2ebd2b0";ctx.stroke();ctx.restore()}}
+ // A small pool of light moves with the foremost water, not a UI location pin.
+ if(stage!==6||!arrived){let rad=stage===0?5.5:8+head.wi*.23;let g=ctx.createRadialGradient(head.x,head.y,0,head.x,head.y,rad);g.addColorStop(0,"#fff7cfbd");g.addColorStop(.3,"#e4f6e282");g.addColorStop(1,"#e4f6e200");ctx.fillStyle=g;ctx.fillRect(head.x-rad,head.y-rad,rad*2,rad*2)}
+ ctx.restore();
+ // Gentle cinematic vignette uses lighting, never a text label. The entire path remains in the same world.
+ if(stage===5&&!overview){let dark=ctx.createRadialGradient(viewW*.50,viewH*.45,viewW*.12,viewW*.5,viewH*.45,Math.max(viewW,viewH)*.69);dark.addColorStop(0,"#07172a10");dark.addColorStop(1,"#07172a92");ctx.fillStyle=dark;ctx.fillRect(0,0,viewW,viewH)}
+ drawCompass(ctx);
+ for(let r of ripples){let p=(now-r.start)/1900;if(p>=1)continue;for(let j=0;j<3;j++){let t=p-j*.1;if(t<0)continue;ctx.strokeStyle="rgba(234,246,220,"+(.52*(1-t))+")";ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(r.x,r.y,6+t*64,3+t*30,0,0,7);ctx.stroke()}}
+ ripples=ripples.filter(r=>now-r.start<1900);
+}
+function frame(now){if(now-lastDraw>30){lastDraw=now;if(layer&&(!reduced||ripples.length||stage===6))draw(now)}requestAnimationFrame(frame)}
+function para(text,cls=""){let p=document.createElement("p");p.textContent=text;p.className=cls;return p}
+function renderVerse(end){const [start,stop]=stages[stage].range;$("verse").replaceChildren(...passages.slice(start,end??stop).map(p=>para(p)))}
+function arrive(){
+if(stage!==6||arrived)return;arrived=true;clearTimeout(tideTimer);$("waiting").classList.remove("visible");$("verse").append(para(passages[25],"arrival"),para(passages[26],"arrival"));$("next").textContent=overview?"回到特写":"全程回望";$("next").disabled=false;$("view-mode").classList.add("final-call");$("season-note").textContent="只差一线";$("location").textContent="十二月 · 相望";draw(performance.now());
+}
+function setStage(i){
+const priorStage=stage;clearTimeout(tideTimer);stage=Math.max(0,Math.min(6,i));aimCamera(stage);arrived=false;ripples=[];epoch=performance.now();let q=stages[stage];$("chapter").textContent=q.title;$("season").textContent=q.season;$("season-note").textContent=q.note;$("location").textContent=q.loc;$("prev").disabled=stage===0;$("next").disabled=false;$("next").textContent="往前流";$("view-mode").classList.remove("final-call");$("waiting").classList.remove("visible");
+if(stage===6){tideStart=performance.now()+3100;renderVerse(25);$("next").textContent="静候潮水";$("next").disabled=true;$("waiting").classList.add("visible");let tl=$("waiting").querySelector(".tide-line");tl.replaceWith(tl.cloneNode());tideTimer=setTimeout(arrive,10100)}else renderVerse();
+Array.from($("progress").children).forEach((b,j)=>{b.classList.toggle("visited",j<stage);b.classList.toggle("active",j===stage);b.setAttribute("aria-current",j===stage?"step":"false")});
+makeLayer();draw(performance.now());
+if(priorStage!==stage && matchMedia("(max-width:850px)").matches && window.scrollY>100)window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+}
+function toggleOverview(){overview=!overview;$("view-mode").setAttribute("aria-pressed",String(overview));$("view-mode").textContent=overview?"回到特写":"全程回望";if(stage===6&&arrived)$("next").textContent=$("view-mode").textContent;aimCamera(stage);draw(performance.now())} $("view-mode").onclick=toggleOverview;
+stages.forEach((q,j)=>{let b=document.createElement("button");b.title=q.title;b.setAttribute("aria-label",q.title);b.addEventListener("click",()=>setStage(j));$("progress").append(b)});
+$("poem-content").append(...passages.map(p=>para(p)));$("next").addEventListener("click",()=>{if(stage===6){if(arrived)toggleOverview()}else setStage(stage+1)});$("prev").onclick=()=>setStage(stage-1);$("reset").onclick=()=>setStage(0);$("skip-tide").onclick=arrive;$("read-all").onclick=()=>$("full-poem").showModal();$("close-poem").onclick=()=>$("full-poem").close();
+window.addEventListener("keydown",e=>{if($("full-poem").open)return;if(e.key==="ArrowRight"){e.preventDefault();$("next").click()}else if(e.key==="ArrowLeft"){e.preventDefault();$("prev").click()}});
+canvas.addEventListener("pointerdown",e=>{let b=canvas.getBoundingClientRect();ripples.push({x:e.clientX-b.left,y:e.clientY-b.top,start:performance.now()});draw(performance.now())});
+new ResizeObserver(resize).observe($("art"));resize();setStage(0);requestAnimationFrame(frame);
+</script>
+</body></html>
