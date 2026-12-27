@@ -141,7 +141,7 @@ const all=[],starts=[];for(let j=0;j<reaches.length;j++){let list=reaches[j].coo
 curves=reaches.map((reach,j)=>{let start=starts[j],end=start+reach.coords.length-1,out=[];
 for(let i=start;i<end;i++){let a=all[Math.max(0,i-1)],b=all[i],c=all[i+1],d=all[Math.min(all.length-1,i+2)];for(let k=0;k<20;k++){let t=k/20,p=(i-start+t)/(end-start);
 let x=cat(a[0],b[0],c[0],d[0],t)*w,y=cat(a[1],b[1],c[1],d[1],t)*h;
-let wi=(reach.width[0]+(reach.width[1]-reach.width[0])*p)*(1+.13*Math.sin(p*14+j))*unit();out.push({x,y,wi})}}
+let wi=(reach.width[0]+(reach.width[1]-reach.width[0])*p)*(1+.10*Math.sin(Math.PI*p)*Math.sin(p*14+j))*unit();out.push({x,y,wi})}}
 const finish=all[end];out.push({x:finish[0]*w,y:finish[1]*h,wi:reach.width[1]*unit()});
 for(let i=0;i<out.length;i++){let a=out[Math.max(0,i-1)],b=out[Math.min(out.length-1,i+1)],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;out[i].nx=-dy/len;out[i].ny=dx/len}
 return out});
@@ -157,20 +157,48 @@ function tree(c,x,y,s,r,kind=0){
  c.fillStyle="#e6bd7545";c.beginPath();c.arc(x-s*.15,y-s*.23,s*.37,0,7);c.fill();
  c.fillStyle="#d7a96366";for(let i=0;i<6;i++){let a=r()*6.28,d=(1.1+r()*.65)*s;c.beginPath();c.ellipse(x+Math.cos(a)*d,y+Math.sin(a)*d,1.3,.65,a,0,7);c.fill()}
 }
+// The landscape is an extended world, rather than a rectangular map pasted onto a backdrop.
+let world={left:-1800,top:-1300,right:2800,bottom:2500};
+function hash2(x,y){let n=Math.imul(x,374761393)+Math.imul(y,668265263);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295}
+function noise(x,y){let X=Math.floor(x),Y=Math.floor(y),u=x-X,v=y-Y;u=u*u*(3-2*u);v=v*v*(3-2*v);let a=hash2(X,Y),b=hash2(X+1,Y),d=hash2(X,Y+1),e=hash2(X+1,Y+1);return (a+(b-a)*u)*(1-v)+(d+(e-d)*u)*v}
+function relief(x,y){return .56*noise(x/250+8,y/270-9)+.26*noise(x/105-2,y/125+6)+.12*noise(x/44,y/42)+.06*noise(x/16,y/17)}
 function terrain(c){
-const r=rand(1379),g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,"#50634b");g.addColorStop(.45,"#293b35");g.addColorStop(1,"#465851");c.fillStyle=g;c.fillRect(0,0,w,h);
-// High relief folds sit on either side of the entire valley, not on the river path.
-const peaks=[[.06,.18,.19],[.52,.08,.26],[.82,.28,.27],[.11,.49,.25],[.22,.74,.28],[.93,.49,.21],[.55,.94,.26]];
-for(const [x,y,radius] of peaks){const R=radius*Math.min(w,h);gradientSpot(c,x*w,y*h,R,"#7b866b","44");c.save();c.translate(x*w,y*h);
-for(let k=1;k<18;k++){let rr=R*k/18;c.beginPath();for(let i=0;i<=100;i++){let a=i/100*2*Math.PI,v=rr*(1+.10*Math.sin(a*3+radius*12)+.06*Math.sin(a*7));let X=Math.cos(a)*v*1.30,Y=Math.sin(a)*v*(.66+.10*x);c[i?"lineTo":"moveTo"](X,Y)}c.closePath();c.strokeStyle=k%4===0?"#dbe0c339":"#172d2b40";c.lineWidth=.75;c.stroke()}
-c.restore()}
-for(let i=0;i<3500;i++){let x=r()*w,y=r()*h,s=.2+r()*1.25;c.fillStyle=i%3?"#152a2731":"#d4dcc21b";c.beginPath();c.ellipse(x,y,s,.48*s,r()*6.3,0,7);c.fill()}
+ const {left,top,right,bottom}=world,W=right-left,H=bottom-top;
+ const tex=document.createElement("canvas"),step=2.8;tex.width=Math.ceil(W/step);tex.height=Math.ceil(H/step);
+ const tc=tex.getContext("2d"),im=tc.createImageData(tex.width,tex.height),data=im.data;
+ for(let j=0;j<tex.height;j++)for(let i=0;i<tex.width;i++){
+   const x=left+i*step,y=top+j*step,z=relief(x,y),shade=(relief(x+6,y+8)-z)*6;
+   const hill=clamp((z-.36)*1.55,0,1),south=clamp((y-560)/500,0,1),warm=.5+.5*Math.sin(x*.005+y*.003),grain=(hash2(i+420,j-400)-.5)*5;
+   let tone=hill*35+shade*24+grain;
+   // Faint continuous contouring arises from the same relief field, not separate circles.
+   let v=z*21,cont=Math.min(v%1,1-v%1)<.047? -3.0:0;
+   const off=(j*tex.width+i)*4;
+   data[off]=34+tone+south*13+warm*4+cont;
+   data[off+1]=53+tone+south*9+warm*3+cont;
+   data[off+2]=47+tone*.72+south*4+cont;
+   data[off+3]=255;
+ }
+ tc.putImageData(im,0,0);c.drawImage(tex,left,top,W,H);
+ // Detail grows out of the same textured ground. More distant landscape continues
+ // beneath the camera even when the entire watershed is framed.
+ const peaks=[[.06,.18,.19],[.52,.08,.26],[.82,.28,.27],[.11,.49,.25],[.22,.74,.28],[.93,.49,.21],[.55,.94,.26]];
+ for(const [x,y,radius] of peaks){
+   const R=radius*Math.min(w,h);gradientSpot(c,x*w,y*h,R,"#9c9b71","26");
+   c.save();c.translate(x*w,y*h);
+   for(let k=2;k<18;k++){let rr=R*k/18;c.beginPath();for(let i=0;i<=100;i++){let a=i/100*2*Math.PI,v=rr*(1+.10*Math.sin(a*3+radius*12)+.06*Math.sin(a*7));c[i?"lineTo":"moveTo"](Math.cos(a)*v*1.30,Math.sin(a)*v*(.66+.10*x))}c.closePath();c.strokeStyle=k%4===0?"#d9ddba23":"#152b2630";c.lineWidth=.68;c.stroke()}
+   c.restore();
+ }
+ const r=rand(1379);
+ for(let i=0;i<22000;i++){let x=left+r()*W,y=top+r()*H,z=relief(x,y);if(r()>z*.96)continue;let s=.3+r()*2.1;c.fillStyle=i%3?"#1b302929":"#e0dfb622";c.beginPath();c.ellipse(x,y,s,.48*s,r()*6.3,0,7);c.fill()}
 }
 let decor=[];
 function makeLayer(){
  createCurves();
- layer=document.createElement("canvas");layer.width=Math.ceil(w*dpr);layer.height=Math.ceil(h*dpr);
- const c=layer.getContext("2d");c.scale(dpr,dpr);terrain(c);
+ if(!layer){
+   layer=document.createElement("canvas");const W=world.right-world.left,H=world.bottom-world.top;
+   const resolution=.72;layer.width=Math.ceil(W*resolution);layer.height=Math.ceil(H*resolution);
+   const c=layer.getContext("2d");c.scale(layer.width/W,layer.height/H);c.translate(-world.left,-world.top);terrain(c);
+ }
  // Store deterministic natural features, without drawing them in advance.
  // A feature becomes visible only after the water reaches its coordinate.
  decor=reaches.map((reach,j)=>{
@@ -197,7 +225,7 @@ function scenery(c,progress,time){
    const amount=j===stage?progress:1,reach=reaches[j];
    for(let k=0;k<6;k++){
      let t=k/6;if(t>amount)continue;let p=pAt(j,t);c.globalAlpha=amount>=.999?1:clamp((amount-t)/.22,0,1);
-     gradientSpot(c,p.x,p.y,Math.min(w,h)*(.045+(j===4?.035:0)),reach.tint,j===2||j===5?"36":"44")
+     gradientSpot(c,p.x,p.y,Math.min(w,h)*(.078+(j===4?.016:0)),reach.tint,j===2||j===5?"22":"30")
    }
    c.globalAlpha=1;
    if(j===3){
@@ -238,16 +266,20 @@ function trace(c,j,from,to,scale,color){
  c.beginPath();
  for(let i=0;i<=n;i++){let p=pAt(j,from+(to-from)*i/n);c[i?"lineTo":"moveTo"](p.x+p.nx*p.wi*scale,p.y+p.ny*p.wi*scale)}
  let e=pAt(j,to),ew=e.wi*scale;
- c.quadraticCurveTo(e.x+e.ny*ew*1.25,e.y-e.nx*ew*1.25,e.x-e.nx*ew,e.y-e.ny*ew);
+ if(to>.999&&j<stage)c.lineTo(e.x-e.nx*ew,e.y-e.ny*ew);
+ else c.quadraticCurveTo(e.x+e.ny*ew*1.25,e.y-e.nx*ew*1.25,e.x-e.nx*ew,e.y-e.ny*ew);
  for(let i=n;i>=0;i--){let p=pAt(j,from+(to-from)*i/n);c.lineTo(p.x-p.nx*p.wi*scale,p.y-p.ny*p.wi*scale)}
  let q=pAt(j,from),qw=q.wi*scale;
- c.quadraticCurveTo(q.x-q.ny*qw*.9,q.y+q.nx*qw*.9,q.x+q.nx*qw,q.y+q.ny*qw);
+ if(j>0&&from<.001)c.lineTo(q.x+q.nx*qw,q.y+q.ny*qw);
+ else c.quadraticCurveTo(q.x-q.ny*qw*.9,q.y+q.nx*qw*.9,q.x+q.nx*qw,q.y+q.ny*qw);
  c.closePath();c.fillStyle=color;c.fill();
 }
 function paintReach(c,j,end){
 if(end<=0)return;let reach=reaches[j],p0=pAt(j,0),p1=pAt(j,1),grad=c.createLinearGradient(p0.x,p0.y,p1.x,p1.y);grad.addColorStop(0,j===0?reach.water[0]:reaches[j-1].water[1]);grad.addColorStop(.34,reach.water[0]);grad.addColorStop(1,reach.water[1]);
+const bankGrad=c.createLinearGradient(p0.x,p0.y,p1.x,p1.y);
+bankGrad.addColorStop(0,(j===0?reach.bank:reaches[j-1].bank)+"70");bankGrad.addColorStop(1,reach.bank+"70");
 const spans=j===0?[[0,.22],[.29,.50],[.53,.75],[.82,1]]:[[0,1]];
-for(let [a,b] of spans){let stop=Math.min(b,end);if(stop<=a)continue;trace(c,j,a,stop,1.48,reach.bank+"70");trace(c,j,a,stop,1.02,grad)}
+for(let [a,b] of spans){let stop=Math.min(b,end);if(stop<=a)continue;trace(c,j,a,stop,1.48,bankGrad);trace(c,j,a,stop,1.02,grad)}
 if(j===0){let p=pAt(0,.18);if(end>.18){c.fillStyle="#a8c3b6";c.beginPath();c.ellipse(p.x,p.y,4.5*unit(),2.5*unit(),.45,0,7);c.fill()}}
 if(j===1||j===4){let r=rand(4219+j);for(let i=0;i<(j===4?14:9);i++){let t=r()*.96;if(t>end)continue;let p=pAt(j,t),span=p.wi*.70;c.beginPath();c.moveTo(p.x+p.nx*span,p.y+p.ny*span);c.quadraticCurveTo(p.x+2*unit(),p.y+2*unit(),p.x-p.nx*span,p.y-p.ny*span);c.lineWidth=(j===4?1.2:.8)*unit();c.strokeStyle="#f5f6dd69";c.stroke()}}
 if(j===2||j===5){for(let i=1;i<28;i++){let t=i/29;if(t>end)break;let p=pAt(j,t),span=p.wi*(.16+.55*Math.sin(t*11)**2);c.beginPath();c.moveTo(p.x+p.nx*span,p.y+p.ny*span);c.lineTo(p.x-p.nx*span,p.y-p.ny*span);c.strokeStyle="#f3f2e5"+(i%3?"35":"99");c.lineWidth=.8*unit();c.stroke()}}
@@ -274,7 +306,7 @@ function cameraFor(progress,a,head,now){
  if(overview){
    let points=[];
    for(let j=0;j<=stage;j++){const amount=j===stage?Math.max(.05,progress):1;for(let i=0;i<=22;i++)points.push(pAt(j,i/22*amount))}
-   if(stage>=4)points.push({x:.70*w,y:.99*h},{x:.84*w,y:.99*h});
+   if(stage>=4)points.push({x:.70*w,y:1.08*h},{x:.84*w,y:1.08*h});
    const r=points.map(p=>rotatePoint(p.x,p.y,a)),minX=Math.min(...r.map(q=>q.x))-45,maxX=Math.max(...r.map(q=>q.x))+45,minY=Math.min(...r.map(q=>q.y))-45,maxY=Math.max(...r.map(q=>q.y))+45;
    const pad=viewW<500?20:40;scale=Math.min((viewW-pad*2)/(maxX-minX),(viewH-pad*2)/(maxY-minY),Math.min(viewW,viewH)/310);
    let inv=rotatePoint((minX+maxX)/2,(minY+maxY)/2,-a);targetX=inv.x;targetY=inv.y;
@@ -300,25 +332,42 @@ function potentialPath(c,time,progress){
 }
 function coastEdge(now,time,x){
  const tip=pAt(6,1),front=tip.y+tip.wi*1.02*.625;
- const gap=2.8; // deliberate strip of untouched sand; sea and river never quite meet
+ const gap=2.8;
  const t=stage===6?(arrived?1:clamp((now-tideStart)/7000,0,1)):0;
- const minStop=front+gap;
- const y=h*.987+(minStop-h*.987)*t;
- const weight=Math.exp(-Math.pow((x-tip.x)/(tip.wi*1.6),2));
- const wave=3*Math.sin((x/w)*31+time*.5)+2*Math.cos((x/w)*17);
- return y+wave*(1-weight)+weight*(.35+.34*Math.sin(time*.75));
+ const y=h*.987+(front+gap-h*.987)*t;
+ const d=x-tip.x;
+ // A broad, gently sinuous coastline, with a shallow bay where the river stops.
+ const weight=1-Math.exp(-Math.pow(d/(tip.wi*2.5),2));
+ const gulf=weight*(34*Math.sin(d/169)+40*Math.sin(d/380)+13*Math.sin(d/52)+9*Math.cos(d/113));
+ const wave=3*Math.sin(x/37+time*.5)+2*Math.cos(x/71);
+ return y+gulf+wave*weight+(1-weight)*(.35+.34*Math.sin(time*.75));
 }
 function sea(c,time,now,progress){
  if(stage<4||(stage===4&&progress<.62))return;
- const seaY=coastEdge(now,time,.7*w);
- c.beginPath();c.moveTo(w*.40,h*.949);
- for(let i=0;i<=100;i++){let x=w*(.40+.60*i/100);let y=Math.min(h*(.931+.009*Math.sin(i*.12)),coastEdge(now,time,x)-.8);c.lineTo(x,y)}
- c.lineTo(w,h+450);c.lineTo(w*.40,h+450);c.closePath();c.fillStyle="#dedac0c9";c.fill();
- const ocean=c.createLinearGradient(0,seaY,0,h+450);ocean.addColorStop(0,"#d5e1d1");ocean.addColorStop(.12,"#83b3b0");ocean.addColorStop(1,"#385a6e");
- c.beginPath();c.moveTo(w*.40,h+450);c.lineTo(w*.40,coastEdge(now,time,w*.40));
- for(let i=0;i<=140;i++){let x=w*(.40+.60*i/140);c.lineTo(x,coastEdge(now,time,x))}
- c.lineTo(w+450,coastEdge(now,time,w));c.lineTo(w+450,h+450);c.closePath();c.fillStyle=ocean;c.fill();
- for(let j=0;j<16;j++){c.beginPath();for(let i=0;i<=100;i++){let x=w*(.40+.60*i/100),y=coastEdge(now,time,x)+(5+j*12)+Math.sin(i*.15+j*.8+time*.7)*1.4;c[i?"lineTo":"moveTo"](x,y)}c.lineWidth=.9;c.strokeStyle="#eaf3df75";c.stroke()}
+ const L=world.left,R=world.right,B=world.bottom,seaY=coastEdge(now,time,.7*w);
+ const points=[];for(let x=L;x<=R;x+=8)points.push(x);if(points.at(-1)!==R)points.push(R);
+ // The sand follows the shore continuously, reaching beyond both frame edges.
+ for(let band=0;band<9;band++){
+   c.beginPath();
+   for(let i=0;i<points.length;i++){
+     let x=points[i],shore=coastEdge(now,time,x),near=Math.exp(-Math.pow((x-.70*w)/78,2));
+     let width=(30+14*Math.sin(x/130)+7*Math.cos(x/47))*(1-.63*near);
+     let reach=width*(1-band*.093)+3*Math.sin(x/19+band*.2);
+     if(band===8)reach=5+2*Math.sin(x/57);
+     c[i?"lineTo":"moveTo"](x,shore-reach);
+   }
+   c.lineTo(R,B);c.lineTo(L,B);c.closePath();c.fillStyle=band===8?"#e1d8b9b5":"#c7c4a33b";c.fill();
+ }
+ const ocean=c.createLinearGradient(0,seaY-6,0,seaY+450);
+ ocean.addColorStop(0,"#b7d2c4");ocean.addColorStop(.10,"#86b5b0");ocean.addColorStop(.45,"#537f87");ocean.addColorStop(1,"#355767");
+ c.beginPath();
+ for(let i=0;i<points.length;i++){let x=points[i];c[i?"lineTo":"moveTo"](x,coastEdge(now,time,x))}
+ c.lineTo(R,B);c.lineTo(L,B);c.closePath();c.fillStyle=ocean;c.fill();
+ // The wave fronts continue across the full ocean; they spread and fade offshore.
+ for(let j=0;j<23;j++){let offset=2+j*9.5+j*j*.37;c.beginPath();
+   for(let i=0;i<points.length;i++){let x=points[i],shore=coastEdge(now,time,x),y=shore+offset+Math.sin(x/27+j*.78+time*.7)*(1.1+j*.07);c[i?"lineTo":"moveTo"](x,y)}
+   c.lineWidth=j===0?1.4:.65+(.3*Math.sin(j));c.strokeStyle="rgba(234,245,226,"+(j===0?.77:Math.max(.035,.41-j*.015))+")";c.stroke()
+ }
 }
 function drawCompass(c){
  let cx=25,cy=34,r=10,nx=Math.sin(angle)*r,ny=-Math.cos(angle)*r;
@@ -343,8 +392,8 @@ function draw(now){
  const head=flowHead(time,progress),cam=cameraFor(progress,angle,head,now),scale=cam.scale;
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle="#263a34";ctx.fillRect(0,0,viewW,viewH);
  ctx.save();ctx.translate(viewW*.5,viewH*.49);ctx.scale(scale,scale);ctx.translate(-cam.centerX,-cam.centerY);ctx.rotate(angle);
- // A dark matching terrain outside the surveyed piece prevents visible harsh edges during rotation.
- ctx.drawImage(layer,0,0,w,h);scenery(ctx,progress,time);
+ // The camera looks into the extended terrain, with no surveyed rectangle visible.
+ ctx.drawImage(layer,world.left,world.top,world.right-world.left,world.bottom-world.top);scenery(ctx,progress,time);
  sea(ctx,time,now,progress);potentialPath(ctx,time,progress);
  for(let j=0;j<=stage;j++){
    let l=j===stage?progress:1,a=reaches[j],reverse=stage===5&&j>=3&&j<=5&&time>1.25,flow=reverse?-Math.abs(a.current)*2:a.current;
